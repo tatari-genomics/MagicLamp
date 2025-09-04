@@ -1,0 +1,69 @@
+<!DOCTYPE html SYSTEM "http://www.thymeleaf.org/dtd/xhtml1-strict-thymeleaf-4.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container-sm">
+	<div class="jumbotron">
+    	<h1>Magiclamp v1.0</h1>
+  	</div>
+
+<form action="#" th:action="@{/query}" th:object="${querySpecification}" method="post">
+	<div class="row mb-3">
+		<label class="col-form-label col-sm-2" for="type">Variant Classification</label>
+		<div class="col-sm-10">
+			<select class="form-control" th:field="*{consequenceCategory}">
+				<option th:value="'Not_Specified'" th:text="Not_Specified"></option>
+				<option th:value="'Frame_Shift_Del,Frame_Shift_Ins,Nonsense_Mutation'" th:text="Frame_Shift_Indel_Nonsense_Mutation"></option>
+   				<option th:value="'In_Frame_Del'" th:text="In_Frame_Del"></option>  
+   				<option th:value="'In_Frame_Ins'" th:text="In_Frame_Ins"></option>  
+    			<option th:value="'Missense_Mutation'" th:text="Missense_Mutation"></option>    			
+    			<option th:value="'Splice_Region,Splice_Site'" th:text="Splice_Region_Splice_Site"></option>
+				<option th:value="'Translation_Start_Site'" th:text="Translation_Start_Site"></option> 	 			
+			</select><small id="incidenceHelp" class="form-text text-muted">Generally, a specific variant classification should be selected, but there is an option to not specify the classification by selecting Not_Specified.</small>
+		</div>   
+	</div>
+	<div class="row mb-3">
+    	<label class="col-form-label col-sm-2"for="gene">Gene *</label>
+    	<div class="col-sm-10">
+    		<input class="form-control" type="text" th:field="*{gene}" id="gene" placeholder="Gene name e.g. KRAS" />  
+    		<small id="geneHelp" class="form-text text-muted">REQUIRED. Gene name e.g. KRAS</small>    		
+    		<span class="text-danger" th:if="${#fields.hasErrors('gene')}" th:errors="*{gene}"></span>	
+    	</div>
+    </div>
+    <div class="row mb-3">
+    	<label class="col-form-label col-sm-2" for="protposStart">Protein Position</label>
+    	<div class="col-sm-10">
+    		<input class="form-control" type="text" th:field="*{protposStart}" id="protposStart" placeholder="Protein position e.g. 12" />
+    		<small id="ppStartHelp" class="form-text text-muted">REQUIRED for frameshift and nonsense queries ONLY. All mutations at this position and downstream will be returned.</small> 
+    		<span class="text-danger" th:if="${#fields.hasErrors('protposStart')}" th:errors="*{protposStart}"></span>
+    	</div>
+   	</div>
+   	<div class="row mb-3">
+    	<label class="col-form-label col-sm-2" for="hgvs">HGVS</label>
+    	<div class="col-sm-10">
+    		<input class="form-control" type="text" th:field="*{hgvs}" id="hgvs" placeholder="HGVSp e.g. p.(Gly469Ser) or HGVSc e.g. c.1405_1407delinsAGC" />
+    		<span class="text-danger" th:if="${#fields.hasErrors('hgvs')}" th:errors="*{hgvs}"></span>
+    		<small id="hgvsHelp" class="form-text text-muted">Entries can be either HGVSp e.g. p.(Gly469Ser) or HGVSc e.g. c.1405_1407delinsAGC</small> 
+    	</div>
+   	</div>
+   	<div class="row mb-3">
+    	<label class="col-form-label col-sm-2" for="duplicationParameter">Remove patient duplicate variants based on</label>
+    	<div class="col-sm-10">
+    		<select class="form-control" th:field="*{duplicationParameter}">
+				<option th:value="'hgvsp'" th:text="HGVSp"></option>
+   				<option th:value="'hgvsc'" th:text="HGVSc"></option>  
+   				<option th:value="'none'" th:text="No_Additional_Parameter"></option>  	
+			</select>
+			<small id="deduplicationParameter" class="form-text text-muted">If an HGVS value is specified then no additional parameter is needed to handle duplicates, but if no HGVS is specified it can be useful to specify that duplicates are defined by HGVSp or HGVSc</small>
+    	</div>
+    	    		
+   	</div>
+	<button class="btn btn-primary" type="submit">Search GENIE database</button> 
+</form>
+</div>
+</body>
+</html>
