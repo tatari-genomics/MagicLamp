@@ -4,31 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.annotation.Id;
 
-/**
- * This class maps to a document in the mutation collection within the GENIE
- * database. It is comprised of fields in the data_mutations_extended.txt file
- * plus data_clinical_sample.txt
- * 
- * data_mutations_extended.txt Hugo_Symbol Entrez_Gene_Id Center NCBI_Build
- * Chromosome Start_Position End_Position Strand Consequence
- * Variant_Classification Variant_Type Reference_Allele Tumor_Seq_Allele1
- * Tumor_Seq_Allele2 dbSNP_RS dbSNP_Val_Status Tumor_Sample_Barcode
- * Matched_Norm_Sample_Barcode Match_Norm_Seq_Allele1 Match_Norm_Seq_Allele2
- * Tumor_Validation_Allele Tumor_Validation_Allele2
- * Match_Norm_Validation_Allele1 Match_Norm_Validation_Allele2
- * Verification_Status Validation_Status Mutation_Status Sequencing_Phase
- * Sequence_Source Validation_Method Score BAM_File Sequencer t_ref_count
- * t_alt_count n_ref_count n_alt_count HGVSc HGVSp HGVSp_Short Transcript_ID
- * RefSeq Protein_position Codons Exon_Number gnomAD_AF gnomAD_AFR_AF
- * gnomAD_AMR_AF gnomAD_ASJ_AF gnomAD_EAS_AF gnomAD_FIN_AF gnomAD_NFE_AF
- * gnomAD_OTH_AF gnomAD_SAS_AF FILTER Polyphen_Prediction Polyphen_Score
- * SIFT_Prediction SIFT_Score SWISSPROT n_depth t_depth Annotation_Status
- * mutationInCis_Flag
- * 
- * data_clinical_sample.txt Patient Identifier Age at Which Sequencing was
- * Reported (Years) Oncotree Code Sample Type Sequence Assay ID Cancer Type
- * Cancer Type Detailed
- */
+
 public class Mutation {
 
 	private static Logger LOGGER = LoggerFactory.getLogger(Mutation.class);
