@@ -4,7 +4,7 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
 /**
- * Needed to deploy to Tomcat
+ * Needed to deploy to Tomcat outside of running within Eclipse
  */
 public class ServletInitializer extends SpringBootServletInitializer {
 
